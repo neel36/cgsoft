@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, ArrowLeft, Loader2, Lock, Mail } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -96,9 +97,14 @@ export function AdminLoginForm({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center space-y-2">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl brand-gradient text-white font-bold shadow-md shadow-blue-600/25">
-          CG
-        </div>
+        <Image
+          src="/icons/cgsoft-icon.png"
+          alt="CGSOFT SOLUTIONS"
+          width={56}
+          height={56}
+          className="mx-auto h-14 w-14 rounded-full object-contain shadow-md shadow-blue-600/20"
+          priority
+        />
         <h1 className="text-2xl font-extrabold text-[#111827] dark:text-[#F8FAFC]">
           CGSOFT SOLUTIONS Admin
         </h1>

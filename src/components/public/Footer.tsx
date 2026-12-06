@@ -69,28 +69,32 @@ export function Footer({
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
+            <div className="space-y-2.5">
               {settings.logo_url ? (
                 <Image
                   src={settings.logo_url}
                   alt={settings.business_name}
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-xl object-contain"
+                  width={240}
+                  height={48}
+                  className="h-11 w-auto max-w-[230px] object-contain dark:rounded-xl dark:bg-white/95 dark:px-2.5 dark:py-1"
                 />
               ) : (
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl brand-gradient text-white font-bold text-sm">
-                  CG
+                <div className="flex items-center gap-3">
+                  <Image
+                    src={settings.favicon_url || "/icons/cgsoft-icon.png"}
+                    alt={settings.business_name}
+                    width={40}
+                    height={40}
+                    className="h-10 w-10 rounded-full object-contain"
+                  />
+                  <p className="text-base font-bold text-[#111827] dark:text-[#F8FAFC]">
+                    {settings.business_name}
+                  </p>
                 </div>
               )}
-              <div>
-                <p className="text-base font-bold text-[#111827] dark:text-[#F8FAFC]">
-                  {settings.business_name}
-                </p>
-                <p className="text-xs font-semibold text-[#2563EB] dark:text-[#22D3EE]">
-                  {localized(settings as unknown as Record<string, unknown>, "tagline", locale)}
-                </p>
-              </div>
+              <p className="text-xs font-semibold text-[#2563EB] dark:text-[#22D3EE]">
+                {localized(settings as unknown as Record<string, unknown>, "tagline", locale)}
+              </p>
             </div>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {footerIntro}

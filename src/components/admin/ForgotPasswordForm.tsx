@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, CheckCircle2, Loader2, Mail } from "lucide-react";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
@@ -50,9 +51,13 @@ export function ForgotPasswordForm({
   return (
     <div className="w-full max-w-md space-y-6">
       <div className="text-center space-y-2">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl brand-gradient text-white font-bold">
-          CG
-        </div>
+        <Image
+          src="/icons/cgsoft-icon.png"
+          alt="CGSOFT SOLUTIONS"
+          width={56}
+          height={56}
+          className="mx-auto h-14 w-14 rounded-full object-contain shadow-md shadow-blue-600/20"
+        />
         <h1 className="text-2xl font-extrabold text-[#111827] dark:text-[#F8FAFC]">
           Reset Admin Password
         </h1>

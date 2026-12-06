@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
@@ -150,9 +151,13 @@ export function AdminShell({
     <div className="flex h-full flex-col justify-between p-4">
       <div className="space-y-6">
         <Link href="/admin" className="flex items-center gap-3 px-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient text-white font-bold text-xs">
-            CG
-          </div>
+          <Image
+            src="/icons/cgsoft-icon.png"
+            alt="CGSOFT SOLUTIONS"
+            width={36}
+            height={36}
+            className="h-9 w-9 shrink-0 rounded-full object-contain"
+          />
           <div>
             <p className="text-sm font-bold text-[#111827] dark:text-[#F8FAFC]">
               CGSOFT CMS

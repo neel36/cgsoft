@@ -92,26 +92,47 @@ export function Navbar({
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
           {settings.logo_url ? (
-            <Image
-              src={settings.logo_url}
-              alt={settings.business_name}
-              width={36}
-              height={36}
-              className="h-9 w-9 shrink-0 rounded-xl object-contain"
-            />
+            <>
+              <Image
+                src={settings.favicon_url || "/icons/cgsoft-icon.png"}
+                alt={settings.business_name}
+                width={38}
+                height={38}
+                priority
+                className="sm:hidden h-9 w-9 shrink-0 rounded-full object-contain"
+              />
+              <span className="sm:hidden truncate text-xs font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+                {settings.business_name}
+              </span>
+              <Image
+                src={settings.logo_url}
+                alt={settings.business_name}
+                width={220}
+                height={44}
+                priority
+                className="hidden sm:block h-10 lg:h-11 w-auto max-w-[215px] lg:max-w-[240px] shrink-0 object-contain dark:rounded-xl dark:bg-white/95 dark:px-2 dark:py-0.5"
+              />
+            </>
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl brand-gradient text-white font-bold text-sm shadow-sm shadow-blue-600/20">
-              CG
-            </div>
+            <>
+              <Image
+                src={settings.favicon_url || "/icons/cgsoft-icon.png"}
+                alt={settings.business_name}
+                width={38}
+                height={38}
+                priority
+                className="h-9 w-9 shrink-0 rounded-full object-contain"
+              />
+              <div className="flex flex-col min-w-0">
+                <span className="truncate text-xs sm:text-base font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
+                  {settings.business_name}
+                </span>
+                <span className="hidden sm:block truncate text-[10px] font-semibold tracking-widest uppercase text-[#2563EB] dark:text-[#22D3EE]">
+                  {locale === "hi" ? settings.tagline_hi : settings.tagline_en}
+                </span>
+              </div>
+            </>
           )}
-          <div className="flex flex-col min-w-0">
-            <span className="truncate text-xs sm:text-base font-bold tracking-tight text-[#111827] dark:text-[#F8FAFC]">
-              {settings.business_name}
-            </span>
-            <span className="hidden sm:block truncate text-[10px] font-semibold tracking-widest uppercase text-[#2563EB] dark:text-[#22D3EE]">
-              {locale === "hi" ? settings.tagline_hi : settings.tagline_en}
-            </span>
-          </div>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-1" aria-label="Main Navigation">

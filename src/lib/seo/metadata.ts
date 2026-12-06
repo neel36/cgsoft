@@ -3,6 +3,14 @@ import { getSiteUrl } from "@/lib/supabase/env";
 import { localized } from "@/lib/i18n/locale";
 import type { BlogPost, Faq, Locale, SeoConfig, Service, SiteSettings } from "@/types/database";
 
+function toAbsoluteMediaUrl(url: string | null | undefined, siteUrl: string): string | undefined {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `${siteUrl}${trimmed.startsWith("/") ? trimmed : `/${trimmed}`}`;
+}
+
 export function buildPageMetadata(
   seo: SeoConfig,
   settings: SiteSettings,
@@ -35,8 +43,10 @@ export function buildPageMetadata(
   const canonical = overrides?.path
     ? `${siteUrl}${overrides.path.startsWith("/") ? overrides.path : `/${overrides.path}`}`
     : seo.canonical_url || `${siteUrl}${seo.route_path === "/" ? "" : seo.route_path}`;
-  const ogImage =
-    overrides?.ogImage || seo.og_image_url || settings.logo_url || undefined;
+  const ogImage = toAbsoluteMediaUrl(
+    overrides?.ogImage || seo.og_image_url || settings.logo_url,
+    siteUrl
+  );
   const keywords = overrides?.keywords ?? seo.keywords ?? undefined;
 
   return {
@@ -74,6 +84,7 @@ export function buildPageMetadata(
 
 export function buildOrganizationJsonLd(settings: SiteSettings) {
   const siteUrl = getSiteUrl();
+  const absoluteLogoUrl = toAbsoluteMediaUrl(settings.logo_url, siteUrl);
   const sameAs = [
     ...(settings.google_business_profile_url
       ? [settings.google_business_profile_url]
@@ -91,7 +102,7 @@ export function buildOrganizationJsonLd(settings: SiteSettings) {
     url: settings.website_url || siteUrl,
     email: settings.email,
     telephone: settings.phone,
-    ...(settings.logo_url ? { logo: settings.logo_url, image: settings.logo_url } : {}),
+    ...(absoluteLogoUrl ? { logo: absoluteLogoUrl, image: absoluteLogoUrl } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {
       "@type": "PostalAddress",

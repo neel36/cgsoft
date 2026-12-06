@@ -90,3 +90,7 @@
 - Updated `docs/DEPLOYMENT.md`, `docs/DATABASE.md`, and `README.md` with all 9 ordered SQL migrations (`202612050001`–`202612050009`), Supabase auth redirect URLs, Vercel DNS/SSL domain steps, and the live `https://www.cgsoft.in` post-deployment verification checklist.
 - Authored `docs/ADMIN_USER_GUIDE.md` covering login/password reset, homepage, services, categories, portfolio, blog, enquiries CRM, media uploads, SEO, bilingual EN/HI content, settings, and SMTP testing.
 - Added `tests/phase12-deploy.test.ts` verifying `vercel.json`, `.gitignore`, `.env.example`, canonical `https://www.cgsoft.in` robots/sitemap generation, and all Phase 12 deliverables.
+
+### Brand Logo & Icon Integration
+- Added `public/images/cgsoft-logo.png` (horizontal wordmark logo) and `public/icons/cgsoft-icon.png`, `src/app/icon.png`, `src/app/apple-icon.png` (circular emblem icon).
+- Wired the logo and icon across `Navbar` (mobile icon + desktop horizontal logo), `Footer`, `AdminShell` sidebar, `AdminLoginForm`, `ForgotPasswordForm`, `ResetPasswordForm`, `RootLayout` metadata icons, OpenGraph/JSON-LD canonical resolution (`src/lib/seo/metadata.ts`), `DEFAULT_SITE_SETTINGS`, `supabase/seed.sql`, and `supabase/migrations/202612060010_brand_logo_icon_defaults.sql`.

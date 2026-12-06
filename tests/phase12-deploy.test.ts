@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { DEFAULT_SITE_SETTINGS } from "@/lib/cms/defaults";
+import { buildOrganizationJsonLd } from "@/lib/seo/metadata";
 
 describe("Phase 12 Vercel, Canonical Domain, Git Hygiene & Deliverables", () => {
   it("configures vercel.json with Next.js build, non-www to www canonical redirect, and cache rules", () => {
@@ -78,5 +80,22 @@ describe("Phase 12 Vercel, Canonical Domain, Git Hygiene & Deliverables", () => 
     for (const rel of docs) {
       expect(existsSync(resolve(process.cwd(), rel))).toBe(true);
     }
+  });
+
+  it("installs official logo and circular icon assets and resolves canonical JSON-LD URLs", () => {
+    const assets = [
+      "public/images/cgsoft-logo.png",
+      "public/icons/cgsoft-icon.png",
+      "src/app/icon.png",
+      "src/app/apple-icon.png",
+    ];
+    for (const rel of assets) {
+      expect(existsSync(resolve(process.cwd(), rel))).toBe(true);
+    }
+    expect(DEFAULT_SITE_SETTINGS.logo_url).toBe("/images/cgsoft-logo.png");
+    expect(DEFAULT_SITE_SETTINGS.favicon_url).toBe("/icons/cgsoft-icon.png");
+
+    const jsonLd = buildOrganizationJsonLd(DEFAULT_SITE_SETTINGS);
+    expect(jsonLd.logo).toBe("https://www.cgsoft.in/images/cgsoft-logo.png");
   });
 });

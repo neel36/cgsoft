@@ -61,7 +61,9 @@ INSERT INTO public.site_settings (
   show_faq_section,
   whatsapp_enabled,
   whatsapp_default_message_en,
-  whatsapp_default_message_hi
+  whatsapp_default_message_hi,
+  logo_url,
+  favicon_url
 )
 VALUES (
   'default',
@@ -119,7 +121,9 @@ VALUES (
   true,
   true,
   'Hello CGSOFT SOLUTIONS, I would like to discuss a digital solution for my business.',
-  'नमस्ते CGSOFT SOLUTIONS, मैं अपने व्यवसाय के लिए डिजिटल समाधान पर चर्चा करना चाहता हूँ।'
+  'नमस्ते CGSOFT SOLUTIONS, मैं अपने व्यवसाय के लिए डिजिटल समाधान पर चर्चा करना चाहता हूँ।',
+  '/images/cgsoft-logo.png',
+  '/icons/cgsoft-icon.png'
 )
 ON CONFLICT (id) DO NOTHING;
 

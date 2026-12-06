@@ -18,7 +18,10 @@ export async function generateMetadata(): Promise<Metadata> {
     ...(settings.google_site_verification
       ? { verification: { google: settings.google_site_verification } }
       : {}),
-    ...(settings.favicon_url ? { icons: { icon: settings.favicon_url } } : {}),
+    icons: {
+      icon: settings.favicon_url || "/icons/cgsoft-icon.png",
+      apple: settings.favicon_url || "/icons/cgsoft-icon.png",
+    },
   };
 }
 
