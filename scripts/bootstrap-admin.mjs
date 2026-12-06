@@ -112,6 +112,21 @@ async function main() {
     console.log(`Created Supabase Auth user: ${authUser.email} (${authUser.id})`);
   } else {
     console.log(`Found existing Supabase Auth user: ${authUser.email} (${authUser.id})`);
+    if (args.password || process.env.ADMIN_BOOTSTRAP_PASSWORD) {
+      const { error: updateError } = await supabase.auth.admin.updateUserById(
+        authUser.id,
+        {
+          password,
+          email_confirm: true,
+          user_metadata: { full_name: fullName },
+        }
+      );
+      if (updateError) {
+        console.error("Failed to update password for existing auth user:", updateError.message);
+        process.exit(1);
+      }
+      console.log(`Updated password and confirmed email for ${authUser.email}.`);
+    }
   }
 
   const { error: profileError } = await supabase.from("profiles").upsert(
