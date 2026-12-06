@@ -125,7 +125,7 @@ async function main() {
         console.error("Failed to update password for existing auth user:", updateError.message);
         process.exit(1);
       }
-      console.log(`Updated password and confirmed email for ${authUser.email}.`);
+      console.log(`Updated password (${password.length} chars) and confirmed email for ${authUser.email}.`);
     }
   }
 
